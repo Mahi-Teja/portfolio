@@ -1,44 +1,46 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { Sun, Moon } from "lucide-react";
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
+  // Apply the 'dark' class to the html element
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const dark = saved
-      ? saved === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    document.documentElement.classList.toggle("dark", dark);
-    const frame = window.requestAnimationFrame(() => setIsDark(dark));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
+    if (isDark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [isDark]);
 
   const toggleTheme = async (event) => {
-    const nextDark = !isDark;
-
+    // Check for browser support
     if (!document.startViewTransition) {
-      setIsDark(nextDark);
-      document.documentElement.classList.toggle("dark", nextDark);
-      localStorage.setItem("theme", nextDark ? "dark" : "light");
+      setIsDark(!isDark);
       return;
     }
 
+    // Get the click position
     const x = event.clientX;
     const y = event.clientY;
+
+    // Calculate distance to the furthest corner
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y),
     );
+
     const transition = document.startViewTransition(() => {
-      flushSync(() => setIsDark(nextDark));
-      document.documentElement.classList.toggle("dark", nextDark);
-      localStorage.setItem("theme", nextDark ? "dark" : "light");
+      // flushSync ensures React updates the DOM before the snapshot is taken
+      flushSync(() => {
+        setIsDark(!isDark);
+      });
     });
 
+    // Wait for the transition to be ready to animate
     await transition.ready;
+
     document.documentElement.animate(
       {
         clipPath: [
@@ -47,7 +49,7 @@ const ThemeToggle = () => {
         ],
       },
       {
-        duration: 420,
+        duration: 500,
         easing: "ease-in-out",
         pseudoElement: "::view-transition-new(root)",
       },
@@ -56,12 +58,10 @@ const ThemeToggle = () => {
 
   return (
     <button
-      type="button"
       onClick={toggleTheme}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-      className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-border bg-surface text-foreground transition hover:border-primary/50 active:scale-95"
+      className="cursor-pointer border border-primary/20 hover:border-primary/30 p-2 flex justify-center items-center rounded-xl bg-background text-foreground transition-transform active:scale-95"
     >
-      {isDark ? <Sun size={16} /> : <Moon size={16} />}
+      {isDark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );
 };

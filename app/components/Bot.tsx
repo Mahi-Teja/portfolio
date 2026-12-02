@@ -104,15 +104,8 @@ export default function Bot() {
             {/* Header */}
             <div className="flex justify-between items-center px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2">
-<<<<<<< HEAD
                 <BotIcon size={18} className="text-primary" />
-                <span className="text-sm font-semibold">
-                  Mahi&apos;s Assistant
-                </span>
-=======
-                <BotIcon size={18} />
-                <span className="text-sm font-semibold">Mahi Assistant</span>
->>>>>>> parent of 36e5f07 (feat: implement AI-powered chatbot functionality in Bot component)
+                <span className="text-sm font-semibold">Mahi's Assistant</span>
               </div>
               <button onClick={() => setIsOpen(false)}>
                 <X size={18} />
