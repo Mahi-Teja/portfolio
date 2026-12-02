@@ -1,0 +1,102 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="630"
+     viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080D1A"/>
+      <stop offset="100%" stop-color="#15152E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1000" cy="100" r="370" fill="url(#glow)"/>
+  <circle cx="120" cy="550" r="300" fill="url(#glow)"/>
+
+  <!-- Decorative grid -->
+  <g stroke="#FFFFFF" opacity=".035" stroke-width="1">
+    <path d="M0 100H1200 M0 200H1200 M0 300H1200
+             M0 400H1200 M0 500H1200"/>
+    <path d="M100 0V630 M200 0V630 M300 0V630
+             M400 0V630 M500 0V630 M600 0V630
+             M700 0V630 M800 0V630 M900 0V630
+             M1000 0V630 M1100 0V630"/>
+  </g>
+
+  <!-- Logo -->
+  <rect x="82" y="65" width="48" height="48"
+        rx="12" fill="#6366F1"/>
+  <text x="104" y="99" text-anchor="middle"
+        font-family="Arial" font-size="30"
+        font-weight="bold" fill="white">M</text>
+
+  <text x="146" y="98" font-family="Arial"
+        font-size="23" font-weight="600"
+        fill="#E2E8F0">anempty.com</text>
+
+  <!-- Availability -->
+  <circle cx="888" cy="88" r="6" fill="#34D399"/>
+  <text x="906" y="95" font-family="Arial"
+        font-size="16" letter-spacing="2"
+        fill="#A7F3D0">SOFTWARE DEVELOPER</text>
+
+  <!-- Main content -->
+  <text x="82" y="255" font-family="Arial"
+        font-size="66" font-weight="700"
+        fill="#FFFFFF">Neeli Mahi Teja</text>
+
+  <text x="82" y="333" font-family="Arial"
+        font-size="58" font-weight="700"
+        fill="url(#accent)">Software Developer</text>
+
+  <text x="84" y="390" font-family="Arial"
+        font-size="25" fill="#CBD5E1">
+    Building scalable, intuitive web experiences.
+  </text>
+
+  <!-- Tech stack -->
+  <g font-family="Arial" font-size="18" fill="#CBD5E1">
+    <rect x="82" y="440" width="132" height="44"
+          rx="9" fill="#1E293B" stroke="#475569"/>
+    <text x="148" y="468" text-anchor="middle">React.js</text>
+
+    <rect x="228" y="440" width="125" height="44"
+          rx="9" fill="#1E293B" stroke="#475569"/>
+    <text x="290" y="468" text-anchor="middle">Next.js</text>
+
+    <rect x="367" y="440" width="145" height="44"
+          rx="9" fill="#1E293B" stroke="#475569"/>
+    <text x="439" y="468" text-anchor="middle">TypeScript</text>
+
+    <rect x="526" y="440" width="125" height="44"
+          rx="9" fill="#1E293B" stroke="#475569"/>
+    <text x="588" y="468" text-anchor="middle">Node.js</text>
+
+    <rect x="665" y="440" width="135" height="44"
+          rx="9" fill="#1E293B" stroke="#475569"/>
+    <text x="732" y="468" text-anchor="middle">MongoDB</text>
+    <rect x="665" y="440" width="135" height="44"
+          rx="9" fill="#1E293B" stroke="#475569"/>
+    <text x="732" y="468" text-anchor="middle">Gen AI</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M82 545H1118" stroke="#334155"/>
+  <text x="82" y="582" font-family="Arial"
+        font-size="16" letter-spacing="2"
+        fill="#64748B">
+    PORTFOLIO  •  PROJECTS  •  ENGINEERING
+  </text>
+  <text x="1118" y="582" text-anchor="end"
+        font-family="Arial" font-size="19"
+        fill="#A5B4FC">anempty.com ↗</text>
+</svg>
