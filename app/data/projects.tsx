@@ -38,6 +38,18 @@ const projectData = [
     },
     image: "https://via.placeholder.com/800x600/0f172a/38bdf8?text=Portfolio",
   },
+  {
+    id: 4,
+    title: "Fun",
+    category: "A space to have fun. Many fun games coming soon.",
+    description:
+      "A creative space built to experiment with ideas, explore playful web experiences, and try out different UI concepts. Developed with AI-assisted coding, focusing on modern design, interactive elements, smooth animations, and an enjoyable user experience. A playground for creativity, experimentation, and learning by building.",
+    techStack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
+    links: {
+      live: "https://fun.anempty.com",
+      source: "https://github.com/Mahi-teja/fun",
+    },
+  },
 ];
 
 export default projectData;
