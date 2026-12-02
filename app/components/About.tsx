@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: { staggerChildren: 0.08 },
@@ -11,7 +11,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 1, y: 0 },
   visible: {
     opacity: 1,
     y: 0,
@@ -26,13 +26,18 @@ export default function About() {
   const skills = [
     "React",
     "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Framer Motion",
     "Node.js",
-    "Go",
     "PostgreSQL",
     "MongoDB",
     "Docker",
-    "Tailwind",
     "Redux",
+    "Recoil",
+    "Zustand",
+    "Shadcn",
+    "Go",
   ];
 
   return (
@@ -43,7 +48,7 @@ export default function About() {
       <div className="max-w-5xl mx-auto">
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
@@ -58,7 +63,7 @@ export default function About() {
           {/* Heading */}
           <motion.h2
             variants={itemVariants}
-            className="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-10 max-w-3xl"
+            className="lg:text-4xl md:text-3xl text-2xl font-bold tracking-tight leading-tight mb-10 max-w-3xl"
           >
             Full-stack engineer building
             <span className="text-muted-foreground">

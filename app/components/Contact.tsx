@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, ArrowUpRight, Copy, Check } from "lucide-react";
+import { Socials } from "../data/mahiDetails";
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -18,7 +19,7 @@ const itemVariants = {
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const email = "mahineeli123@gmail.com";
+  const email = Socials.email;
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -71,7 +72,7 @@ export default function Contact() {
           <div className="group relative">
             <button
               onClick={copyEmail}
-              className="w-full flex items-center justify-between gap-4 px-6 py-5 border border-black/10 dark:border-white/10 rounded-2xl hover:border-primary/50 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-all duration-300"
+              className="w-full flex items-center justify-between gap-4 px-6 py-5 border border-black/10 dark:border-white/10 rounded-2xl hover:border-primary/50 hover:bg-black/2 dark:hover:bg-white/2 transition-all duration-300"
             >
               <div className="flex items-center gap-4">
                 <div className="p-2 rounded-lg bg-black/5 dark:bg-white/5 group-hover:bg-primary/10 group-hover:text-primary transition-colors">

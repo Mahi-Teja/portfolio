@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import RotatingText from "./RotateText";
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
@@ -15,7 +15,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 0 },
   visible: {
     opacity: 1,
     y: 0,
@@ -30,13 +30,13 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-[90vh] md:min-h-screen relative flex items-center justify-center px-6 md:px-16 md:pt-20"
+      className="relative flex min-h-[90vh] items-center justify-center px-6 md:min-h-screen md:px-16 md:pt-20"
     >
       <motion.div
         variants={containerVariants}
-        initial="hidden"
+        initial="visible"
         animate="visible"
-        className="max-w-4xl w-full flex flex-col items-center md:items-start text-center md:text-left"
+        className="flex w-full max-w-4xl flex-col items-center text-center md:items-start md:text-left"
       >
         {/* Headline */}
         <motion.h1
@@ -57,23 +57,22 @@ export default function Hero() {
           for real-time applications.
         </motion.p>
 
-        {/* CTAs */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-co  md:flex-row flex-wrap items-center justify-center md:justify-start gap-5 mb-16"
+          className="mb-16 flex flex-col flex-wrap items-center justify-center gap-5 md:flex-row md:justify-start"
         >
           <a
             href="#projects"
-            className="px-8 py-4 bg-primary text-background text-sm font-semibold rounded-full hover:opacity-90 transition-all active:scale-95"
+            className="rounded-full bg-primary px-8 py-4 text-sm font-semibold text-background transition-all hover:opacity-90 active:scale-95"
           >
             View Work
           </a>
 
           <a
             href="#contact"
-            className="px-8 py-4 border border-black/10 dark:border-white/10 text-sm font-semibold rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-95"
+            className="rounded-full border border-black/10 px-8 py-4 text-sm font-semibold transition-all hover:bg-black/5 active:scale-95 dark:border-white/10 dark:hover:bg-white/5"
           >
-            Let's Connect
+            Let&apos;s Connect
           </a>
         </motion.div>
       </motion.div>

@@ -5,13 +5,13 @@ import { ArrowUpRight } from "lucide-react";
 import projectData from "../data/projects";
 import { Github } from "./Icons";
 
-// 1. Define Animation Variants
+// Motion keeps layout visible to crawlers; it only adds subtle position effects.
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 1, // Delay between each project card
+      staggerChildren: 0.08,
     },
   },
 };
@@ -37,7 +37,7 @@ export default function Projects() {
       <div className="max-w-5xl mx-auto">
         {/* Header Animation */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -46,13 +46,13 @@ export default function Projects() {
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-primary mb-4">
             Selected Work
           </p>
-          {/* <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">
-            Building with purpose
-          </h2>
-          <p className="text-secondary max-w-2xl text-lg">
-            A selection of projects focused on clean architecture, performance,
-            and real-world scalability.
-          </p> */}
+          {/* <h2 className="mb-6 text-4xl font-bold tracking-tighter md:text-6xl">
+            Featured development projects
+          </h2> */}
+          <p className="max-w-2xl text-lg text-secondary">
+            A selection of full-stack, real-time, and AI application work using
+            React, Next.js, Node.js, TypeScript, and modern UI tools.
+          </p>
         </motion.div>
 
         {/* Projects List with Staggered Animation */}
@@ -63,7 +63,9 @@ export default function Projects() {
           viewport={{ once: true, margin: "-100px" }} // Triggers slightly before reaching the element
           className="space-y-8"
         >
-          {projectData.map((project, i) => (
+          {projectData
+            .sort((a, b) => a.id - b.id)
+            .map((project, i) => (
             <ProjectCard key={i} {...project} />
           ))}
         </motion.div>

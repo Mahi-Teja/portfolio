@@ -1,19 +1,19 @@
 const projectData = [
   {
-    id: 1,
+    id: 3,
     title: "Dx Tracker",
     category: "FinTech",
     description:
-      "A full-stack expense tracking system that enables users to monitor daily spending, analyze financial patterns, and make data-driven budgeting decisions.",
-    techStack: ["React", "Redux", "Express", "MongoDB", "Recharts"],
+			"A full-stack daily expense tracker that helps users record spending, monitor financial patterns, and make data-driven budgeting decisions.",
+		techStack: ["React", "Redux", "Node.js", "MongoDB", "Recharts"],
     links: {
       live: "https://dxapp.anempty.com",
-      source: "#",
+			code: "https://github.com/Mahi-teja/dx-app-fe",
     },
     image: "https://via.placeholder.com/800x600/0f172a/38bdf8?text=Dx+Tracker",
   },
   {
-    id: 2,
+    id: 6,
     title: "Score Board",
     category: "Sports Tech",
     description:
@@ -21,25 +21,58 @@ const projectData = [
     techStack: ["React", "Recoil", "Tailwind"],
     links: {
       live: "https://scoreboard.anempty.com",
-      source: "https://github.com/mahi-teja/Score-Board",
+			code: "https://github.com/Mahi-teja/Score-Board",
     },
     image: "https://via.placeholder.com/800x600/0f172a/38bdf8?text=Score+Board",
   },
   {
-    id: 3,
+    id: 5,
+		title: "Daran",
+		category: "Real-Time Communication",
+		description:
+			"A real-time chat application built for responsive, persistent conversations with modern full-stack web technologies.",
+		techStack: ["React", "Node.js", "Real-Time Messaging", "JWT"],
+		links: {
+			code: "https://github.com/Mahi-teja",
+		},
+	},
+	{
+    id: 1,
+		title: "Empty GPT",
+		category: "AI Applications",
+    description:
+			"A streaming AI chat application with a responsive interface, conversational workflows, and modern Next.js and Node.js integration.",
+    techStack: [
+      "Next.js",
+      "Agent-sdk",
+      "OpenAi",
+      "LLM",
+      "TypeScript",
+      "Shadcn",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    links: {
+			live: "https://gpt.anempty.com",
+			code: "https://github.com/Mahi-teja/empty-gpt",
+    },
+  },
+
+  {
+    id: 4,
     title: "Portfolio",
     category: "Personal Branding",
     description:
       "A modern developer portfolio showcasing projects, skills, and experience with smooth animations. ",
     techStack: ["Next.js", "Tailwind CSS", "Framer Motion"],
     links: {
-      live: "#",
-      source: "https://github.com/mahi-teja/Portfolio",
+      live: "https://github.com/mahi-teja/Portfolio",
+      code: "https://github.com/mahi-teja/Portfolio",
     },
     image: "https://via.placeholder.com/800x600/0f172a/38bdf8?text=Portfolio",
   },
   {
-    id: 4,
+    id: 2,
     title: "Fun",
     category: "A space to have fun. Many fun games coming soon.",
     description:
@@ -47,7 +80,7 @@ const projectData = [
     techStack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
     links: {
       live: "https://fun.anempty.com",
-      source: "https://github.com/Mahi-teja/fun",
+      code: "https://github.com/Mahi-teja/fun",
     },
   },
 ];
